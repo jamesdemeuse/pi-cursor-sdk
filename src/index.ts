@@ -12,6 +12,7 @@ import { registerCursorSessionAgentLineage } from "./cursor-session-agent-lineag
 import { registerCursorSessionAgentResume } from "./cursor-session-agent-resume.js";
 import { normalizeCursorApiKey } from "./cursor-api-key.js";
 import { registerCursorFallbackIssueWarning } from "./cursor-fallback-warning.js";
+import { registerCursorStaleBuildWarning } from "./cursor-stale-build-warning.js";
 import { registerCursorAgentsContextDedup } from "./cursor-agents-context-registration.js";
 import { registerCursorOverflowNormalization } from "./cursor-provider-overflow.js";
 import { registerCursorSdkSessionProcessErrorGuard } from "./cursor-sdk-process-error-guard.js";
@@ -34,6 +35,7 @@ type CursorExtensionApi =
 	& Parameters<typeof registerCursorSkillTool>[0]
 	& Parameters<typeof registerCursorPiToolBridge>[0]
 	& Parameters<typeof registerCursorFallbackIssueWarning>[0]
+	& Parameters<typeof registerCursorStaleBuildWarning>[0]
 	& Parameters<typeof registerCursorAgentsContextDedup>[0]
 	& Parameters<typeof registerCursorOverflowNormalization>[0]
 	& Parameters<typeof registerCursorSdkSessionProcessErrorGuard>[0]
@@ -64,6 +66,7 @@ export default async function (pi: CursorExtensionApi) {
 	let catalog: CursorServedCatalogProvenance | undefined;
 	const registerCursorProvider = registerCursorProviderBinding(pi);
 	const setFallbackWarning = registerCursorFallbackIssueWarning(pi);
+	registerCursorStaleBuildWarning(pi);
 	registerCursorSessionAgentLineage(pi);
 	registerCursorSessionAgentLifecycle(pi);
 	registerCursorSessionAgentResume(pi);
